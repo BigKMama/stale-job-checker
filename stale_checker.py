@@ -215,9 +215,8 @@ def run_stale_check(
 ) -> dict:
     """Check all scored jobs for staleness and mark dead ones in DB.
 
-    Requires DATABASE_URL environment variable and psycopg2. Queries the
-    job_fit_scores table for scored jobs, checks each URL for staleness,
-    and marks stale jobs in the scraped_jobs table.
+    Requires DATABASE_URL environment variable and psycopg2. Queries scored
+    jobs, checks each URL for staleness, and marks stale jobs in the database.
 
     Args:
         profile: Optional profile name to filter by.
@@ -355,7 +354,7 @@ def run_stale_check(
         deleted = cur.rowcount
         conn.commit()
         if deleted:
-            print(f"  Deleted {deleted} stale fit scores (preserved HITL-reviewed)")
+            print(f"  Deleted {deleted} stale fit scores (preserved manually reviewed)")
 
     cur.close()
     conn.close()

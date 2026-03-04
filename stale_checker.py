@@ -76,7 +76,7 @@ def check_url_staleness(url: str) -> Tuple[bool, str]:
         api_url = url
         if "boards.greenhouse.io" in host and "/jobs/" in url:
             # Convert board URL to API URL
-            match = re.search(r"/boards/([^/]+)/jobs/(\d+)", url)
+            match = re.search(r"greenhouse\.io/([^/]+)/jobs/(\d+)", url)
             if match:
                 slug, job_id = match.groups()
                 api_url = f"https://boards-api.greenhouse.io/v1/boards/{slug}/jobs/{job_id}"
